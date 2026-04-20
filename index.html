@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CCTV AI Resume Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #131b33;
+      --card: rgba(255, 255, 255, 0.07);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text: #f5f7fb;
+      --muted: #b7bfd4;
+      --point: #4ea8ff;
+      --point-soft: #89c8ff;
+      --highlight: #8a7dff;
+      --success: #53d8a6;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --radius: 22px;
+      --max-width: 1280px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(78, 168, 255, 0.15), transparent 30%),
+        radial-gradient(circle at top right, rgba(138, 125, 255, 0.12), transparent 28%),
+        linear-gradient(180deg, #09101d 0%, #0d1324 40%, #0a0f1d 100%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(92%, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 720px;
+      margin-bottom: 40px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(8, 12, 24, 0.55);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: var(--point);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.95rem;
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 90px 0 70px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    .hero-card,
+    .profile-card,
+    .summary-card,
+    .project-card,
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 42px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -80px -80px auto;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(78, 168, 255, 0.18), transparent 65%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--point-soft);
+      background: rgba(78, 168, 255, 0.12);
+      border: 1px solid rgba(78, 168, 255, 0.2);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 62px);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      margin-bottom: 18px;
+      font-weight: 900;
+    }
+
+    .hero h1 strong {
+      color: var(--point);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      transition: 0.25s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--point), #75baff);
+      color: #07111f;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(78, 168, 255, 0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 18px;
+      border-radius: 18px;
+    }
+
+    .stat-box h3 {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+      color: var(--point-soft);
+    }
+
+    .stat-box p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .profile-card {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .profile-top {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      font-size: 1.8rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, rgba(78, 168, 255, 0.24), rgba(138, 125, 255, 0.24));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .profile-name h2 {
+      font-size: 1.55rem;
+      margin-bottom: 4px;
+    }
+
+    .profile-name p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .info-item {
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .info-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--point-soft);
+      margin-bottom: 3px;
+    }
+
+    .info-value {
+      color: var(--text);
+      font-size: 0.96rem;
+      word-break: break-word;
+    }
+
+    /* Summary */
+    .summary-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .summary-card {
+      padding: 28px;
+    }
+
+    .summary-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+      color: var(--point-soft);
+    }
+
+    .summary-card p,
+    .summary-card li {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .summary-card ul {
+      padding-left: 20px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .tag-list {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .tag {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(78, 168, 255, 0.08);
+      color: var(--point-soft);
+      border: 1px solid rgba(78, 168, 255, 0.15);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Projects */
+    .projects-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+
+    .mini-badge {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: #c9dfff;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(78, 168, 255, 0.32);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .project-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(78, 168, 255, 0.22), rgba(138, 125, 255, 0.22));
+      color: var(--point-soft);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .project-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .project-tags span {
+      font-size: 0.78rem;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #d9e7ff;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Contact */
+    .contact-card {
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .contact-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .contact-pill {
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text);
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .contact-pill:hover {
+      border-color: rgba(78, 168, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      padding: 30px 0 60px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .summary-wrap,
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-links {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card,
+      .profile-card,
+      .summary-card,
+      .project-card,
+      .contact-card {
+        border-radius: 18px;
+      }
+
+      .hero-card {
+        padding: 30px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+
+      .hero {
+        padding-top: 50px;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .section {
+        padding: 58px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="logo">CCTV <span>AI Resume</span></div>
+      <nav class="nav-links">
+        <a href="#about">소개</a>
+        <a href="#skills">핵심역량</a>
+        <a href="#projects">프로젝트 20선</a>
+        <a href="#contact">연락처</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-card">
+          <span class="eyebrow">Computer Vision · AI · CCTV · Edge Computing</span>
+          <h1>
+            영상 분석 기반의<br />
+            <strong>CCTV AI 솔루션</strong>을 설계하는 개발자
+          </h1>
+          <p>
+            CCTV 영상 처리, 객체 탐지, 행동 분석, 보안 자동화, 안전 모니터링 분야를 중심으로
+            실전형 AI 프로젝트를 기획하고 구현할 수 있는 인재입니다.
+            컴퓨터비전 기술을 활용해 공공안전, 산업안전, 출입보안, 재난 대응까지 연결되는
+            지능형 감시 시스템을 설계합니다.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
+            <a href="#contact" class="btn btn-secondary">연락하기</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <h3>20</h3>
+              <p>CCTV 기반 프로젝트 아이디어</p>
+            </div>
+            <div class="stat-box">
+              <h3>5+</h3>
+              <p>핵심 기술 영역</p>
+            </div>
+            <div class="stat-box">
+              <h3>AI</h3>
+              <p>실시간 영상 분석 중심</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="profile-card">
+          <div class="profile-top">
+            <div class="avatar">CV</div>
+            <div class="profile-name">
+              <h2>홍길동</h2>
+              <p>컴퓨터비전 · AI 개발자</p>
+            </div>
+          </div>
+
+          <div class="info-list">
+            <div class="info-item">
+              <span class="info-label">이메일</span>
+              <span class="info-value">your_email@example.com</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">연락처</span>
+              <span class="info-value">010-0000-0000</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">GitHub</span>
+              <span class="info-value">github.com/yourgithub</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">포트폴리오</span>
+              <span class="info-value">www.yourportfolio.com</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">관심 분야</span>
+              <span class="info-value">CCTV 분석, 객체 탐지, 이상행동 탐지, Edge AI, 보안 시스템</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABOUT / SKILLS -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title">소개</h2>
+        <p class="section-desc">
+          CCTV 기반 영상 분석 기술을 중심으로 문제를 해결하는 개발자로서,
+          실시간 감시 자동화와 지능형 보안 시스템 설계에 강점을 가지고 있습니다.
+          단순 구현이 아니라 실제 활용 가능한 서비스 구조를 고민하며 프로젝트를 설계합니다.
+        </p>
+
+        <div class="summary-wrap">
+          <div class="summary-card">
+            <h3>자기소개</h3>
+            <p>
+              저는 컴퓨터비전과 인공지능을 활용해 CCTV 영상을 더 똑똑하게 해석하는 시스템에 관심이 많습니다.
+              이상행동 탐지, 침입자 감지, 차량 번호판 인식, 군중 밀집도 분석, 개인정보 비식별화,
+              엣지 디바이스 최적화 등 다양한 분야의 문제를 실제 서비스 관점에서 풀어내는 것을 목표로 합니다.
+            </p>
+          </div>
+
+          <div id="skills" class="summary-card">
+            <h3>핵심 역량</h3>
+            <ul>
+              <li>객체 탐지 및 영상 기반 이벤트 분석</li>
+              <li>실시간 CCTV 모니터링 시스템 기획</li>
+              <li>공공안전 · 산업안전 · 보안 분야 문제 해결</li>
+              <li>개인정보 보호를 고려한 영상 처리 설계</li>
+              <li>엣지 AI 환경에서의 경량화 모델 적용</li>
+            </ul>
+
+            <div class="tag-list">
+              <span class="tag">Computer Vision</span>
+              <span class="tag">YOLO</span>
+              <span class="tag">OpenCV</span>
+              <span class="tag">Deep Learning</span>
+              <span class="tag">Edge AI</span>
+              <span class="tag">Surveillance</span>
+              <span class="tag">Safety Tech</span>
+              <span class="tag">Smart Security</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="projects-header">
+          <div>
+            <h2 class="section-title">CCTV 프로젝트 아이디어 20선</h2>
+            <p class="section-desc">
+              이력서와 포트폴리오에 활용 가능한 CCTV 관련 프로젝트를 AI, 보안, 안전, 자동화 관점으로 정리했습니다.
+            </p>
+          </div>
+          <span class="mini-badge">Portfolio Projects · 20 Items</span>
+        </div>
+
+        <div class="project-grid">
+
+          <article class="project-card">
+            <div class="project-number">01</div>
+            <h3>실시간 이상행동 탐지 CCTV 시스템</h3>
+            <p>폭행, 쓰러짐, 배회, 급정지 같은 비정상 행동을 실시간으로 감지하는 영상 분석 시스템.</p>
+            <div class="project-tags">
+              <span>이상행동</span><span>실시간 분석</span><span>안전 모니터링</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">02</div>
+            <h3>침입자 자동 감지 및 경고 알림 시스템</h3>
+            <p>출입 제한 구역에 사람이 진입할 경우 즉시 탐지하고 관리자에게 경고를 전송하는 보안 솔루션.</p>
+            <div class="project-tags">
+              <span>침입 감지</span><span>보안</span><span>알림 시스템</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">03</div>
+            <h3>야간 저조도 CCTV 화질 개선 AI</h3>
+            <p>어두운 환경의 CCTV 영상을 선명하게 복원하여 식별 성능을 높이는 영상 보정 프로젝트.</p>
+            <div class="project-tags">
+              <span>저조도 복원</span><span>영상처리</span><span>화질 개선</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">04</div>
+            <h3>CCTV 기반 화재 및 연기 조기 감지 시스템</h3>
+            <p>불꽃과 연기 패턴을 조기에 감지해 신속한 화재 대응을 지원하는 안전 감시 시스템.</p>
+            <div class="project-tags">
+              <span>화재 감지</span><span>연기 탐지</span><span>재난 대응</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">05</div>
+            <h3>주차장 빈자리 탐지 CCTV 서비스</h3>
+            <p>주차장 CCTV 영상을 분석해 빈 주차 공간을 자동 식별하고 안내하는 시스템.</p>
+            <div class="project-tags">
+              <span>스마트 주차</span><span>객체 탐지</span><span>공간 분석</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">06</div>
+            <h3>CCTV 기반 차량 번호판 인식 시스템</h3>
+            <p>차량 번호판을 자동 인식해 출입 관리, 차량 추적, 주차 정산 등에 활용하는 프로젝트.</p>
+            <div class="project-tags">
+              <span>LPR</span><span>OCR</span><span>출입 관리</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">07</div>
+            <h3>실종자 및 특정 인물 추적 CCTV 시스템</h3>
+            <p>여러 대의 카메라에서 특정 인물의 이동 경로를 추적하는 멀티 카메라 분석 시스템.</p>
+            <div class="project-tags">
+              <span>인물 추적</span><span>멀티 카메라</span><span>Re-ID</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">08</div>
+            <h3>군중 밀집도 분석 CCTV 플랫폼</h3>
+            <p>행사장, 역사, 공공시설 등에서 사람 밀집도를 분석해 혼잡도와 사고 위험을 관리하는 시스템.</p>
+            <div class="project-tags">
+              <span>군중 분석</span><span>혼잡도</span><span>공공안전</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">09</div>
+            <h3>스마트 횡단보도 안전 감지 시스템</h3>
+            <p>보행자와 차량의 움직임을 동시에 분석해 위험 상황을 탐지하고 사고를 예방하는 시스템.</p>
+            <div class="project-tags">
+              <span>교통안전</span><span>보행자 분석</span><span>위험 감지</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">10</div>
+            <h3>쓰러짐 감지 독거노인 안전 모니터링 시스템</h3>
+            <p>실내 CCTV를 활용해 낙상이나 장시간 무동작 상태를 감지하는 생활 안전 지원 시스템.</p>
+            <div class="project-tags">
+              <span>낙상 감지</span><span>헬스케어</span><span>실내 모니터링</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">11</div>
+            <h3>학교 폭력 의심 상황 탐지 CCTV 모델</h3>
+            <p>학생 간 충돌, 밀침, 집단 대치 등 위험 행동을 분석해 학교 안전을 지원하는 프로젝트.</p>
+            <div class="project-tags">
+              <span>학교안전</span><span>행동 분석</span><span>이벤트 탐지</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">12</div>
+            <h3>공장 안전모 및 보호장비 착용 여부 탐지 시스템</h3>
+            <p>산업현장에서 안전모, 안전조끼, 마스크 등 보호장비 착용 여부를 자동 판별하는 시스템.</p>
+            <div class="project-tags">
+              <span>산업안전</span><span>PPE 탐지</span><span>현장 관리</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">13</div>
+            <h3>무인매장 도난 의심 행동 분석 시스템</h3>
+            <p>상품 은닉, 반복 배회, 비정상 이동 패턴 등을 탐지하여 무인매장 보안을 강화하는 프로젝트.</p>
+            <div class="project-tags">
+              <span>도난 방지</span><span>행동 패턴</span><span>리테일 보안</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">14</div>
+            <h3>CCTV 영상 개인정보 보호 비식별화 시스템</h3>
+            <p>얼굴, 차량 번호 등 민감 정보를 자동 블러 처리해 개인정보를 보호하는 영상 처리 기술.</p>
+            <div class="project-tags">
+              <span>비식별화</span><span>프라이버시</span><span>영상 보안</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">15</div>
+            <h3>엣지 디바이스 기반 경량 CCTV 분석 시스템</h3>
+            <p>라즈베리파이, Jetson Nano 등 저사양 환경에서도 동작 가능한 경량 영상 분석 솔루션.</p>
+            <div class="project-tags">
+              <span>Edge AI</span><span>경량화</span><span>임베디드</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">16</div>
+            <h3>멀티 CCTV 연동 객체 재식별 시스템</h3>
+            <p>서로 다른 카메라에 등장한 동일 인물을 다시 식별하고 이동 경로를 연결하는 시스템.</p>
+            <div class="project-tags">
+              <span>Object Re-ID</span><span>멀티뷰</span><span>추적 시스템</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">17</div>
+            <h3>쓰레기 무단투기 감지 CCTV 시스템</h3>
+            <p>공공장소에서의 불법 투기 행위를 자동으로 감지해 관리 효율을 높이는 도시 안전 프로젝트.</p>
+            <div class="project-tags">
+              <span>도시 관리</span><span>행동 탐지</span><span>공공 CCTV</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">18</div>
+            <h3>홍수 및 재난 상황 감시 CCTV 분석 시스템</h3>
+            <p>하천 수위 상승, 도로 침수, 위험 지역 접근 등을 영상으로 분석하여 재난 대응을 지원하는 시스템.</p>
+            <div class="project-tags">
+              <span>재난 감시</span><span>침수 분석</span><span>위험 예측</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">19</div>
+            <h3>스마트팜 보안용 CCTV 침입 감지 시스템</h3>
+            <p>농장과 비닐하우스 등 스마트팜 시설에 대한 외부 침입을 감지하는 융합형 보안 시스템.</p>
+            <div class="project-tags">
+              <span>스마트팜</span><span>침입 감지</span><span>융합 시스템</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">20</div>
+            <h3>CCTV 영상 요약 및 이벤트 자동 저장 시스템</h3>
+            <p>긴 영상을 모두 저장하지 않고 중요한 이벤트 구간만 추출해 효율적으로 저장하는 프로젝트.</p>
+            <div class="project-tags">
+              <span>영상 요약</span><span>이벤트 추출</span><span>저장 최적화</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <h3>함께 일할 기회를 기다립니다</h3>
+            <p>
+              CCTV, Computer Vision, AI 기반 프로젝트 기획 및 개발 역량을 바탕으로
+              실무형 문제 해결에 기여하겠습니다.
+            </p>
+          </div>
+          <div class="contact-links">
+            <a class="contact-pill" href="mailto:your_email@example.com">Email</a>
+            <a class="contact-pill" href="https://github.com/yourgithub" target="_blank">GitHub</a>
+            <a class="contact-pill" href="https://www.yourportfolio.com" target="_blank">Portfolio</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 CCTV AI Resume Portfolio. All Rights Reserved.
+  </footer>
+
+</body>
+</html>
